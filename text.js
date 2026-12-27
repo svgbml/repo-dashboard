@@ -1,0 +1,31 @@
+'use strict';
+const TEXT = {
+  nl: {
+    other: 'English', period: 'Periode', repo: 'Repository', show: 'Toon', repos: 'Alle repositories', all: 'Alle repositories', asTable: 'Toon als tabel',
+    d14: '14 dagen', d30: '30 dagen', d90: '90 dagen', d365: '1 jaar', s_all: 'Openbaar en privé', s_public: 'Alleen openbaar', s_private: 'Alleen privé',
+    views: 'Weergaven', clones: 'Clones', downloads: 'Downloads', stars: 'Sterren', checks: 'Controles', release: 'Laatste release', pushed: 'Laatste push', day: 'Dag', week: 'Week vanaf',
+    updated: d => `Bijgewerkt op ${d}`, old: n => `Deze cijfers zijn ${n} dagen oud. Kijk bij Actions of de dagelijkse run nog werkt. Na 14 dagen gaan bezoekcijfers verloren.`,
+    failTitle: n => (n === 1 ? '✕ 1 mislukte controle' : `✕ ${n} mislukte controles`), ok: '✓ Alle controles zijn geslaagd', notStarted: 'niet gestart door GitHub, meestal door de limiet voor Actions',
+    result: { failure: 'mislukt', timed_out: 'duurde te lang', startup_failure: 'kon niet starten', action_required: 'wacht op goedkeuring', success: 'geslaagd' },
+    perDay: m => `${m} per dag`, perWeek: m => `${m} per week`, visitors: n => `${n} ${n === '1' ? 'unieke bezoeker' : 'unieke bezoekers'}, laatste 14 dagen`, clonesNote: 'ook door robots en Actions', downTotal: n => `nieuw; ${n} in totaal`,
+    none: 'Geen metingen in deze periode.', downSoon: d => `Downloads per dag zijn bekend vanaf de dag na de eerste meting (${d}). GitHub bewaart alleen het totaal.`, since: d => `Gemeten vanaf ${d}.`,
+    referrers: 'Verwijzers, laatste 14 dagen', noReferrers: 'Geen verwijzers.', noChecks: 'Geen controles ingesteld.', noRelease: 'Geen release.', relDown: n => `${n} downloads`, openRepo: 'Openen op GitHub', site: 'Website',
+    priv: 'privé', archived: 'gearchiveerd', gone: 'verwijderd', failedN: n => `✕ ${n} mislukt`, okShort: '✓ goed', partErr: 'Niet opgehaald:',
+    explain: 'Weergaven gelden voor de repositorypagina op github.com, niet voor websites op github.io. Unieke bezoekers zijn per repository geteld: wie er twee bekijkt, telt twee keer. Dagen lopen volgens UTC.',
+    locked: 'De cijfers zijn versleuteld', password: 'Wachtwoord', open: 'Openen', wrong: 'Dat wachtwoord klopt niet.', busy: 'Bezig met openen…', noData: 'Er zijn nog geen cijfers. Start bij Actions de run "Cijfers ophalen".',
+  },
+  en: {
+    other: 'Nederlands', period: 'Period', repo: 'Repository', show: 'Show', repos: 'All repositories', all: 'All repositories', asTable: 'Show as table',
+    d14: '14 days', d30: '30 days', d90: '90 days', d365: '1 year', s_all: 'Public and private', s_public: 'Public only', s_private: 'Private only',
+    views: 'Views', clones: 'Clones', downloads: 'Downloads', stars: 'Stars', checks: 'Checks', release: 'Latest release', pushed: 'Last push', day: 'Day', week: 'Week from',
+    updated: d => `Updated on ${d}`, old: n => `These figures are ${n} days old. Check under Actions whether the daily run still works. Traffic figures are lost after 14 days.`,
+    failTitle: n => (n === 1 ? '✕ 1 failed check' : `✕ ${n} failed checks`), ok: '✓ All checks passed', notStarted: 'not started by GitHub, usually because of the Actions limit',
+    result: { failure: 'failed', timed_out: 'timed out', startup_failure: 'could not start', action_required: 'waiting for approval', success: 'passed' },
+    perDay: m => `${m} per day`, perWeek: m => `${m} per week`, visitors: n => `${n} unique ${n === '1' ? 'visitor' : 'visitors'}, last 14 days`, clonesNote: 'includes bots and Actions', downTotal: n => `new; ${n} in total`,
+    none: 'No measurements in this period.', downSoon: d => `Downloads per day are known from the day after the first measurement (${d}). GitHub only keeps the total.`, since: d => `Measured since ${d}.`,
+    referrers: 'Referrers, last 14 days', noReferrers: 'No referrers.', noChecks: 'No checks set up.', noRelease: 'No release.', relDown: n => `${n} downloads`, openRepo: 'Open on GitHub', site: 'Website',
+    priv: 'private', archived: 'archived', gone: 'removed', failedN: n => `✕ ${n} failed`, okShort: '✓ good', partErr: 'Not fetched:',
+    explain: 'Views are for the repository page on github.com, not for websites on github.io. Unique visitors are counted per repository: someone who views two counts twice. Days follow UTC.',
+    locked: 'The figures are encrypted', password: 'Password', open: 'Open', wrong: 'That password is not correct.', busy: 'Opening…', noData: 'There are no figures yet. Start the run "Cijfers ophalen" under Actions.',
+  },
+};
