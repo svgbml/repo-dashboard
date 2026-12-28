@@ -35,6 +35,7 @@ function draw() {
   document.documentElement.lang = lang;
   for (const n of document.querySelectorAll('[data-t]')) n.textContent = t(n.dataset.t);
   $('lang').textContent = t('other');
+  feedback($('feedback'), { id: 'repo-dashboard', version: '', lang, heading: 'h2' });
   if (!history_) return;
   for (const o of $('period').options) o.textContent = t(`d${o.value}`);
   for (const o of $('show').options) o.textContent = t(`s_${o.value}`);
